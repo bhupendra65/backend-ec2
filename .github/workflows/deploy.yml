@@ -1,6 +1,6 @@
 name: EC2-CICD-Pipeline
 
-on
+on:
   push:
     branches:
       - main
