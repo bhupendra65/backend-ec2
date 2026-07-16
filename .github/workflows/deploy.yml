@@ -1,0 +1,25 @@
+name: EC2-CICD-Pipeline
+
+on
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-on-ec2:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy Via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with: 
+          host: ${{ secrets.SSH_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /home/ubuntu/backend-ec2
+            git pull
+            docker compose up -d --build
