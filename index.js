@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT ?? 3000
 
 app.get('/' , (req , res)=>{
-    return res.json("Ganpati Bappa Maurya v1");
+    return res.json("Ganpati Bappa Maurya v2");
 })
 
 app.listen(PORT , ()=>{
